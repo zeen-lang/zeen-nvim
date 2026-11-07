@@ -1,5 +1,5 @@
 # Zeen Nvim
-[Zeen Programming Language](https://github.com/mealet/zeen) support for Neovim.
+[Zeen Programming Language](https://github.com/zeen-lang/zeen) support for Neovim.
 
 ## Installation
 Make sure you have installed `zeen` and `zeen-lsp` binaries from the latest release.
@@ -7,14 +7,14 @@ Make sure you have installed `zeen` and `zeen-lsp` binaries from the latest rele
 ### Lazy
 ```lua
 return {
-  "mealet/zeen-nvim"
+  "zeen-lang/zeen-nvim"
 }
 ```
 
 With settings:
 ```lua
 return {
-    "mealet/zeen-nvim",
+    "zeen-lang/zeen-nvim",
     opts = {
         cmd = { "zeen-lsp" },
         root_markers = {
@@ -33,7 +33,7 @@ return {
 ### Packer
 ```lua
 use({
-    "mealet/zeen-nvim",
+    "zeen-lang/zeen-nvim",
     config = function()
         require("zeen-lsp").setup()
     end,
@@ -42,7 +42,7 @@ use({
 
 ### Vim-plug
 ```vim
-Plug 'mealet/zeen-nvim'
+Plug 'zeen-lang/zeen-nvim'
 
 require("zeen-lsp").setup()
 ```

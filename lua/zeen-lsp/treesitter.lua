@@ -16,7 +16,7 @@ local function register_parser_legacy()
     if parser_configs.zeen == nil then
         parser_configs.zeen = {
             install_info = {
-                url = "https://github.com/mealet/zeen-treesitter",
+                url = "https://github.com/zeen-lang/zeen-treesitter",
                 branch = "main",
                 files = { "src/parser.c" },
                 generate_requires_npm = false,
