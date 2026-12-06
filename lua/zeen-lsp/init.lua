@@ -37,45 +37,6 @@ local function attach_existing(bufnr, root_dir)
     return false
 end
 
-local function extern_highlight()
-    vim.api.nvim_set_hl(0, "ZeenCmpExtern", { link = "NonText" })
-end
-
-local function patch_blink_badge()
-    if package.loaded["blink.cmp.config"] == nil then
-        return
-    end
-
-    local ok, config = pcall(require, "blink.cmp.config")
-    if not ok then
-        return
-    end
-
-    local components = config.completion
-        and config.completion.menu
-        and config.completion.menu.draw
-        and config.completion.menu.draw.components
-    local description = components and components.label_description
-    if not description or description.zeen_badge then
-        return
-    end
-
-    local base = description.highlight
-
-    description.zeen_badge = true
-    description.highlight = function(ctx)
-        if ctx.label_description == "extern" then
-            return "ZeenCmpExtern"
-        end
-
-        if type(base) == "function" then
-            return base(ctx)
-        end
-
-        return base
-    end
-end
-
 function M.setup(opts)
     opts = opts or {}
 
@@ -88,21 +49,6 @@ function M.setup(opts)
     require("zeen-lsp.treesitter").setup()
 
     local group = vim.api.nvim_create_augroup(AUGROUP, { clear = true })
-
-    extern_highlight()
-    patch_blink_badge()
-
-    vim.api.nvim_create_autocmd("ColorScheme", {
-        group = group,
-        callback = extern_highlight,
-    })
-
-    vim.api.nvim_create_autocmd("InsertEnter", {
-        group = group,
-        callback = function()
-            vim.schedule(patch_blink_badge)
-        end,
-    })
 
     local function on_zeen_buffer(bufnr)
         local cmd = resolve_cmd(opts)
